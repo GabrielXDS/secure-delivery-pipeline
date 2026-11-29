@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           scan-type: fs
           scan-ref: .
@@ -19,7 +19,7 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: '1'
       - run: docker build -t secure-web:ci .
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: secure-web:ci
           format: cyclonedx
@@ -28,7 +28,7 @@ jobs:
         with:
           name: container-sbom
           path: sbom.json
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: secure-web:ci
           severity: HIGH,CRITICAL
